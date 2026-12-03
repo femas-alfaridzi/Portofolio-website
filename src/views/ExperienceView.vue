@@ -14,30 +14,38 @@
       <!-- EXPERIENCES CONTAINER -->
       <div class="max-w-6xl mx-auto space-y-24 pb-28">
 
-        <!-- SECTION 1: INTERNSHIP EXPERIENCE -->
-        <section class="fade-zoom-up" data-aos="fade-up">
+        <!-- EXPERIENCE SECTIONS (Work, Internship, Student Exchange, Organizational) -->
+        <section
+          v-for="section in experienceSections"
+          :key="section.category"
+          class="fade-zoom-up"
+          data-aos="fade-up"
+        >
           <!-- Category Title Header -->
           <div class="flex items-center gap-4 mb-8">
             <div class="h-8 w-1.5 bg-amber-400 rounded-full"></div>
             <div>
-              <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Internship Experience</h2>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Professional industry experience and software engineering roles</p>
+              <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">{{ section.title }}</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400">{{ section.subtitle }}</p>
             </div>
           </div>
 
-          <!-- VERTICAL STACK OF INTERNSHIP EXPERIENCE CARDS (1 Card = 1 Kegiatan Magang) -->
+          <!-- VERTICAL STACK OF EXPERIENCE CARDS -->
           <div class="flex flex-col gap-12 md:gap-16 w-full">
             <div 
-              v-for="(item, index) in internships" 
+              v-for="(item, index) in section.items" 
               :key="item.id"
               class="w-full bg-white dark:bg-[#1e1e1f] border border-gray-200 dark:border-[#383838] rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300"
             >
-              <!-- 1. TOP AREA: 3-LAYER 3D COVERFLOW SLIDER FOR THIS SPECIFIC INTERNSHIP'S PHOTOS -->
-              <div class="relative w-full flex items-center justify-center h-[260px] md:h-[380px] lg:h-[440px] py-4 overflow-hidden rounded-2xl">
+              <!-- 1. TOP AREA: 3-LAYER 3D COVERFLOW SLIDER FOR THIS ITEM'S PHOTOS -->
+              <div
+                v-if="item.images && item.images.length > 0"
+                class="relative w-full flex items-center justify-center h-[260px] md:h-[380px] lg:h-[440px] py-4 overflow-hidden rounded-2xl"
+              >
                 <!-- Left Arrow Button -->
                 <button 
-                  v-if="item.images && item.images.length > 1"
-                  @click.stop="prevImage('internship', index, item.images.length)"
+                  v-if="item.images.length > 1"
+                  @click.stop="prevImage(section.category, index, item.images.length)"
                   class="absolute left-1 md:left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/90 dark:bg-[#27272a]/90 hover:bg-white dark:hover:bg-[#383838] border border-gray-200 dark:border-gray-700 shadow-lg flex items-center justify-center text-gray-800 dark:text-white transition-all transform hover:scale-110 focus:outline-none"
                   aria-label="Previous Photo"
                 >
@@ -50,8 +58,8 @@
                 <div 
                   v-for="(imgSrc, imgIdx) in item.images" 
                   :key="imgIdx"
-                  @click.stop="setActiveImage('internship', index, imgIdx)"
-                  :class="['absolute transition-all duration-700 ease-out rounded-2xl overflow-hidden shadow-2xl', getLayerClass(imgIdx, getActiveImage('internship', index), item.images.length, 'internship')]"
+                  @click.stop="setActiveImage(section.category, index, imgIdx)"
+                  :class="['absolute transition-all duration-700 ease-out rounded-2xl overflow-hidden shadow-2xl', getLayerClass(imgIdx, getActiveImage(section.category, index), item.images.length)]"
                 >
                   <img 
                     :src="imgSrc" 
@@ -62,8 +70,8 @@
 
                 <!-- Right Arrow Button -->
                 <button 
-                  v-if="item.images && item.images.length > 1"
-                  @click.stop="nextImage('internship', index, item.images.length)"
+                  v-if="item.images.length > 1"
+                  @click.stop="nextImage(section.category, index, item.images.length)"
                   class="absolute right-1 md:right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/90 dark:bg-[#27272a]/90 hover:bg-white dark:hover:bg-[#383838] border border-gray-200 dark:border-gray-700 shadow-lg flex items-center justify-center text-gray-800 dark:text-white transition-all transform hover:scale-110 focus:outline-none"
                   aria-label="Next Photo"
                 >
@@ -73,8 +81,10 @@
                 </button>
               </div>
 
-              <!-- 2. BOTTOM AREA: DETAILS FOR THIS SPECIFIC INTERNSHIP -->
-              <div class="pt-6 mt-4 border-t border-gray-200 dark:border-[#383838] transition-all duration-500">
+              <!-- 2. BOTTOM AREA: DETAILS FOR THIS EXPERIENCE ITEM -->
+              <div
+                :class="item.images && item.images.length > 0 ? 'pt-6 mt-4 border-t border-gray-200 dark:border-[#383838] transition-all duration-500' : 'transition-all duration-500'"
+              >
                 <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                   <div>
                     <h3 class="text-xl md:text-2xl font-bold text-amber-600 dark:text-amber-400">{{ item.title }}</h3>
@@ -86,170 +96,6 @@
                 </div>
                 
                 <!-- Bulleted List Description OR String Description -->
-                <ul v-if="Array.isArray(item.description)" class="list-disc list-outside ml-5 space-y-2.5 text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-                  <li v-for="(point, pIdx) in item.description" :key="pIdx">{{ point }}</li>
-                </ul>
-                <p v-else class="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line">
-                  {{ item.description }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 2: STUDENT EXCHANGE EXPERIENCE -->
-        <section class="fade-zoom-up" data-aos="fade-up">
-          <!-- Category Title Header -->
-          <div class="flex items-center gap-4 mb-8">
-            <div class="h-8 w-1.5 bg-amber-400 rounded-full"></div>
-            <div>
-              <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Student Exchange Experience</h2>
-              <p class="text-xs text-gray-500 dark:text-gray-400">International academic programs and cultural exchanges</p>
-            </div>
-          </div>
-
-          <!-- VERTICAL STACK OF STUDENT EXCHANGE CARDS (1 Card = 1 Kegiatan Exchange) -->
-          <div class="flex flex-col gap-12 md:gap-16 w-full">
-            <div 
-              v-for="(item, index) in exchanges" 
-              :key="item.id"
-              class="w-full bg-white dark:bg-[#1e1e1f] border border-gray-200 dark:border-[#383838] rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300"
-            >
-              <!-- 1. TOP AREA: 3-LAYER 3D COVERFLOW SLIDER FOR THIS SPECIFIC EXCHANGE'S PHOTOS -->
-              <div class="relative w-full flex items-center justify-center h-[260px] md:h-[380px] lg:h-[440px] py-4 overflow-hidden rounded-2xl">
-                <!-- Left Arrow Button -->
-                <button 
-                  v-if="item.images && item.images.length > 1"
-                  @click.stop="prevImage('exchange', index, item.images.length)"
-                  class="absolute left-1 md:left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/90 dark:bg-[#27272a]/90 hover:bg-white dark:hover:bg-[#383838] border border-gray-200 dark:border-gray-700 shadow-lg flex items-center justify-center text-gray-800 dark:text-white transition-all transform hover:scale-110 focus:outline-none"
-                  aria-label="Previous Photo"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
-                  </svg>
-                </button>
-
-                <!-- 3-Layer Photo Cards -->
-                <div 
-                  v-for="(imgSrc, imgIdx) in item.images" 
-                  :key="imgIdx"
-                  @click.stop="setActiveImage('exchange', index, imgIdx)"
-                  :class="['absolute transition-all duration-700 ease-out rounded-2xl overflow-hidden shadow-2xl', getLayerClass(imgIdx, getActiveImage('exchange', index), item.images.length, 'exchange')]"
-                >
-                  <img 
-                    :src="imgSrc" 
-                    :alt="item.title"
-                    class="w-full h-full object-cover object-center"
-                  />
-                </div>
-
-                <!-- Right Arrow Button -->
-                <button 
-                  v-if="item.images && item.images.length > 1"
-                  @click.stop="nextImage('exchange', index, item.images.length)"
-                  class="absolute right-1 md:right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/90 dark:bg-[#27272a]/90 hover:bg-white dark:hover:bg-[#383838] border border-gray-200 dark:border-gray-700 shadow-lg flex items-center justify-center text-gray-800 dark:text-white transition-all transform hover:scale-110 focus:outline-none"
-                  aria-label="Next Photo"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                  </svg>
-                </button>
-              </div>
-
-              <!-- 2. BOTTOM AREA: DETAILS FOR THIS SPECIFIC EXCHANGE -->
-              <div class="pt-6 mt-4 border-t border-gray-200 dark:border-[#383838] transition-all duration-500">
-                <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
-                  <div>
-                    <h3 class="text-xl md:text-2xl font-bold text-amber-600 dark:text-amber-400">{{ item.title }}</h3>
-                    <p class="text-base font-semibold text-gray-900 dark:text-white mt-1">{{ item.company }}</p>
-                  </div>
-                  <span class="px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300 text-sm font-mono whitespace-nowrap md:self-start">
-                    {{ item.period }}
-                  </span>
-                </div>
-                
-                <ul v-if="Array.isArray(item.description)" class="list-disc list-outside ml-5 space-y-2.5 text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-                  <li v-for="(point, pIdx) in item.description" :key="pIdx">{{ point }}</li>
-                </ul>
-                <p v-else class="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed whitespace-pre-line">
-                  {{ item.description }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 3: ORGANIZATIONAL EXPERIENCE -->
-        <section class="fade-zoom-up" data-aos="fade-up">
-          <!-- Category Title Header -->
-          <div class="flex items-center gap-4 mb-8">
-            <div class="h-8 w-1.5 bg-amber-400 rounded-full"></div>
-            <div>
-              <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Organizational Experience</h2>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Leadership roles, campus organizations, and technical committees</p>
-            </div>
-          </div>
-
-          <!-- VERTICAL STACK OF ORGANIZATIONAL CARDS (1 Card = 1 Kegiatan Organisasi) -->
-          <div class="flex flex-col gap-12 md:gap-16 w-full">
-            <div 
-              v-for="(item, index) in organizations" 
-              :key="item.id"
-              class="w-full bg-white dark:bg-[#1e1e1f] border border-gray-200 dark:border-[#383838] rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300"
-            >
-              <!-- 1. TOP AREA: 3-LAYER 3D COVERFLOW SLIDER FOR THIS SPECIFIC ORGANIZATION'S PHOTOS -->
-              <div class="relative w-full flex items-center justify-center h-[260px] md:h-[380px] lg:h-[440px] py-4 overflow-hidden rounded-2xl">
-                <!-- Left Arrow Button -->
-                <button 
-                  v-if="item.images && item.images.length > 1"
-                  @click.stop="prevImage('organization', index, item.images.length)"
-                  class="absolute left-1 md:left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/90 dark:bg-[#27272a]/90 hover:bg-white dark:hover:bg-[#383838] border border-gray-200 dark:border-gray-700 shadow-lg flex items-center justify-center text-gray-800 dark:text-white transition-all transform hover:scale-110 focus:outline-none"
-                  aria-label="Previous Photo"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
-                  </svg>
-                </button>
-
-                <!-- 3-Layer Photo Cards -->
-                <div 
-                  v-for="(imgSrc, imgIdx) in item.images" 
-                  :key="imgIdx"
-                  @click.stop="setActiveImage('organization', index, imgIdx)"
-                  :class="['absolute transition-all duration-700 ease-out rounded-2xl overflow-hidden shadow-2xl', getLayerClass(imgIdx, getActiveImage('organization', index), item.images.length, 'organization')]"
-                >
-                  <img 
-                    :src="imgSrc" 
-                    :alt="item.title"
-                    class="w-full h-full object-cover object-center"
-                  />
-                </div>
-
-                <!-- Right Arrow Button -->
-                <button 
-                  v-if="item.images && item.images.length > 1"
-                  @click.stop="nextImage('organization', index, item.images.length)"
-                  class="absolute right-1 md:right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/90 dark:bg-[#27272a]/90 hover:bg-white dark:hover:bg-[#383838] border border-gray-200 dark:border-gray-700 shadow-lg flex items-center justify-center text-gray-800 dark:text-white transition-all transform hover:scale-110 focus:outline-none"
-                  aria-label="Next Photo"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                  </svg>
-                </button>
-              </div>
-
-              <!-- 2. BOTTOM AREA: DETAILS FOR THIS SPECIFIC ORGANIZATION -->
-              <div class="pt-6 mt-4 border-t border-gray-200 dark:border-[#383838] transition-all duration-500">
-                <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
-                  <div>
-                    <h3 class="text-xl md:text-2xl font-bold text-amber-600 dark:text-amber-400">{{ item.title }}</h3>
-                    <p class="text-base font-semibold text-gray-900 dark:text-white mt-1">{{ item.company }}</p>
-                  </div>
-                  <span class="px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300 text-sm font-mono whitespace-nowrap md:self-start">
-                    {{ item.period }}
-                  </span>
-                </div>
-                
                 <ul v-if="Array.isArray(item.description)" class="list-disc list-outside ml-5 space-y-2.5 text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                   <li v-for="(point, pIdx) in item.description" :key="pIdx">{{ point }}</li>
                 </ul>
@@ -277,12 +123,38 @@ export default {
       
       // Store current active image index per category & card index
       activeImages: {
+        work: {},
         internship: {},
         exchange: {},
         organization: {}
       },
 
-      // 1. DATA INTERNSHIP EXPERIENCE (3 Lapis / 3 Card Kosong Siap Pakai)
+      // 1. DATA WORK EXPERIENCE (Siap diisi sesuai pengalaman kerja)
+      workExperiences: [
+        {
+          id: 301,
+          title: 'PT Transnovasi Bangun Persada (Synova)',
+          company: 'IT Project Operation',
+          period: 'Palembang | September - Present 2026',
+          images: [
+            '/img/kr.jpg',
+            '/img/mt.jpg',
+            '/img/krl.jpg',
+            '/img/st.jpg',
+            '/img/k3.jpg',
+            '/img/htl.jpg'
+          ],
+          description: [
+            'Regional IT Project Management (B2G): Assigned as the sole on-site lead for South Sumatra, holding full operational control over project execution, stakeholder alignment, and service delivery across 1,500+ active users.',
+            'End-to-End IT Asset & Infrastructure Governance: Directing full lifecycle management of regional command center assets and field hardware ecosystems, ensuring continuous operational readiness and 100% system availability.',
+            'Enterprise System & Command Center Operations: Directing real-time operational monitoring and continuous availability of regional systems to guarantee seamless mission-critical operations.',
+            'Executive Reporting & Operational Documentation: Delivering structured daily and periodic performance evaluations, compliance checklists, and actionable insights to support leadership decision-making.',
+            'Frontline Troubleshooting & Escalation Leadership: Acting as the primary on-site technical authority to resolve complex operational issues independently while orchestrating escalations between government partners and Head Office engineering teams.'
+          ]
+        }
+      ],
+
+      // 2. DATA INTERNSHIP EXPERIENCE (3 Lapis / 3 Card Kosong Siap Pakai)
       internships: [
         {
           id: 1,
@@ -315,7 +187,7 @@ export default {
         {
           id: 2,
           title: 'PT CMLABS DIGITAL INDONESIA',
-          company: 'IT Project Manager & Frontend Dev',
+          company: 'IT Project Management & Frontend Dev',
           period: 'Remote | August 2025 - January 2026',
           images: [
             '/img/cmlabs.JPEG',
@@ -419,6 +291,36 @@ export default {
         }
       ]
     };
+  },
+  computed: {
+    experienceSections() {
+      return [
+        {
+          category: 'work',
+          title: 'Work Experience',
+          subtitle: 'Full-time professional roles and industry work experience',
+          items: this.workExperiences
+        },
+        {
+          category: 'internship',
+          title: 'Internship Experience',
+          subtitle: 'Professional industry experience and software engineering roles',
+          items: this.internships
+        },
+        {
+          category: 'exchange',
+          title: 'Student Exchange Experience',
+          subtitle: 'International academic programs and cultural exchanges',
+          items: this.exchanges
+        },
+        {
+          category: 'organization',
+          title: 'Organizational Experience',
+          subtitle: 'Leadership roles, campus organizations, and technical committees',
+          items: this.organizations
+        }
+      ];
+    }
   },
   methods: {
     getActiveImage(category, cardIndex) {

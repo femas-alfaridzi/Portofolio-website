@@ -200,7 +200,7 @@ export default {
              and IT project management to streamline business workflows and optimize system performance.
           </p>
           <p class="mb-3 fadein-left fadeins-2">
-            &nbsp; &nbsp; &nbsp; EExperienced in bridging business requirements with technical execution, 
+            &nbsp; &nbsp; &nbsp; Experienced in bridging business requirements with technical execution, 
             I have a proven track record of delivering scalable technology solutions. 
             Supported by practical internship experiences in digitizing manual processes and managing IT projects,
             I am equipped with strong analytical, communication, and problem-solving skills.
